@@ -1,6 +1,6 @@
 
 from typing import Annotated
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, ValidationError
 
 
 class BodyMeasurements(BaseModel):
@@ -9,5 +9,13 @@ class BodyMeasurements(BaseModel):
 
 
 def calculate_bmi(bodyMeasurements: BodyMeasurements):
+
     bmi = bodyMeasurements.weight / (bodyMeasurements.height ** 2)
     return bmi
+
+
+if (__name__ == "__main__"):
+    try:
+        calculate_bmi(BodyMeasurements(weight=3000, height=100))
+    except ValidationError as error:
+        print(error.json())
